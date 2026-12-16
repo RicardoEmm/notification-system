@@ -10,13 +10,13 @@ import (
 	"github.com/aws/aws-lambda-go/events"
 )
 
-type SuscriberHandler struct{}
+type SubscriberHandler struct{}
 
-func NewSuscriberHandler() *SuscriberHandler {
-	return &SuscriberHandler{}
+func NewSuscriberHandler() *SubscriberHandler {
+	return &SubscriberHandler{}
 }
 
-func (h *SuscriberHandler) Handle(ctx context.Context, event events.SNSEvent) error {
+func (h *SubscriberHandler) Handle(ctx context.Context, event events.SNSEvent) error {
 	for _, record := range event.Records {
 		var event domain.UserRegisteredEvent
 

@@ -1,6 +1,8 @@
 # Binaries and generated zips
 dist/
 
+.DS_Store
+
 # Terraform
 .terraform/
 *.tfstate
