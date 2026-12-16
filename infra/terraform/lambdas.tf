@@ -1,5 +1,5 @@
 resource "aws_lambda_function" "this" {
-  for_each = local.lambas
+  for_each = local.lambdas
 
   function_name = "${local.prefix}-${each.key}"
 
@@ -14,4 +14,11 @@ resource "aws_lambda_function" "this" {
 
   timeout     = var.lambda_timeout_seconds
   memory_size = var.lambda_memory_mb
+
+  dynamic "environment" {
+    for_each = length(each.value.environment) > 0 ? [each.value.environment] : []
+    content {
+      variables = environment.value
+    }
+  }
 }

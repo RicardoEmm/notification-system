@@ -41,7 +41,7 @@ resource "aws_apigatewayv2_stage" "this" {
 
 # Create integrations for lambdas
 resource "aws_apigatewayv2_integration" "this" {
-  for_each = local.lambas
+  for_each = local.lambdas
 
   api_id                 = aws_apigatewayv2_api.notifications.id
   integration_type       = "AWS_PROXY"
@@ -51,7 +51,7 @@ resource "aws_apigatewayv2_integration" "this" {
 
 # Create routes for lambdas
 resource "aws_apigatewayv2_route" "this" {
-  for_each = local.lambas
+  for_each = local.lambdas
 
   api_id    = aws_apigatewayv2_api.notifications.id
   route_key = "${each.value.method} ${each.value.path}"
@@ -60,7 +60,7 @@ resource "aws_apigatewayv2_route" "this" {
 
 # Create persmisson for lambdas
 resource "aws_lambda_permission" "this" {
-  for_each = local.lambas
+  for_each = local.lambdas
 
   statement_id  = "AllowAPIGatewayInvoke"
   action        = "lambda:InvokeFunction"
