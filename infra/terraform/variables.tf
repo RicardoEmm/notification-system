@@ -42,3 +42,7 @@ variable "lambda_memory_mb" {
   type    = number
   default = 128
 }
+
+variable "notification_email" {
+  type = string
+}
