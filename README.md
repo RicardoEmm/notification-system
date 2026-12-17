@@ -62,3 +62,15 @@ the event to multiple suscribers, allowing different componentes to processs not
 - **API Gateway**
 - **Amazon SNS**
 - **Terraform**
+
+## Deployment
+
+1. Build the lambda functions: `make build`
+2. Create `envs/dev.tfvars` and replace the placeholder with your own AWS config.
+3. Initialize Terraform: `terraform init`
+4. Review the infraestructure changes: `terraform plan -var-file="envs/dev.tfvars"`
+5. Deploy the infraestructure: `terraform apply -var-file="envs/dev.tfvars"`
+
+## Destroy Infraestructure
+
+To destroy all resources managed by Terraform: `terraform destroy -var-file="envs/dev.tfvars"`
